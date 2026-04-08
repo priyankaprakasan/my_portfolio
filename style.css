@@ -515,10 +515,12 @@ details.journey-flash-card[open] {
 
 /* Projects Section */
 .project-cards {
+    
+    gap: 2.5rem; /* Space between cards */
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
-}
+    grid-template-columns: repeat(2, 1fr); /* Exactly 2 equal columns */
+   }
 .project-card {
     overflow: hidden;
     display: flex;
@@ -529,6 +531,36 @@ details.journey-flash-card[open] {
     height: 220px;
     overflow: hidden;
 }
+
+.card-icon-well {
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.1), rgba(99, 102, 241, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+    color: var(--accent-cyan);
+}
+
+.card-icon-well::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(2, 132, 199, 0.1) 0%, transparent 60%);
+    top: -50%;
+    left: -50%;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
 .project-card .card-image img {
     width: 100%;
     height: 100%;
@@ -562,8 +594,25 @@ details.journey-flash-card[open] {
 }
 .card-content p {
     color: var(--text-secondary);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     flex: 1;
+}
+
+.project-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    opacity: 0.8;
+    padding: 1rem;
+    background: rgba(2, 132, 199, 0.05);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--accent-cyan);
+}
+
+.project-meta strong {
+    color: var(--accent-cyan);
+    display: block;
+    margin-bottom: 0.3rem;
 }
 
 /* Services Section */

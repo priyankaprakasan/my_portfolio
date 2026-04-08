@@ -47,33 +47,53 @@ document.addEventListener('DOMContentLoaded', () => {
         revealOnScroll.observe(el);
     });
 
-    // 4. Contact Form Submission (Mock validation and visual feedback)
+    // 4. Contact Form Submission (Real submission to Google Forms)
     const contactForm = document.getElementById('contactForm');
-    if(contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = contactForm.querySelector('button');
             const originalText = btn.innerText;
-            
+
             // Visual feedback
             btn.innerText = 'Sending...';
             btn.style.opacity = '0.7';
             btn.style.pointerEvents = 'none';
-            
-            // Simulate network request
-            setTimeout(() => {
+
+            const formData = new FormData(contactForm);
+            const urlEncodedData = new URLSearchParams(formData);
+
+            try {
+                await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: urlEncodedData,
+                    mode: 'no-cors' // Prevents CORS errors when submitting to Google Forms
+                });
+
+                // Success visual feedback
                 btn.innerText = 'Message Sent! ✓';
                 btn.style.background = 'linear-gradient(135deg, #10b981, #059669)'; // Success green
                 btn.style.opacity = '1';
                 contactForm.reset();
-                
+
                 // Reset button after 3 seconds
                 setTimeout(() => {
                     btn.innerText = originalText;
                     btn.style.background = '';
                     btn.style.pointerEvents = 'all';
                 }, 3000);
-            }, 1500);
+            } catch (error) {
+                console.error('Submission error:', error);
+                btn.innerText = 'Error! Try again';
+                btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)'; // Error red
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'all';
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = '';
+                }, 3000);
+            }
         });
     }
 
